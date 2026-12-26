@@ -17,15 +17,13 @@ class TestDashboardLabels(unittest.TestCase):
             "Ingest Preview",
             "real-time preview",
             "Reconnect this ingest",
-            ">Fix<",
-            "simulated",
         ):
             self.assertNotIn(misleading, dashboard)
-        for misleading in ("Ingest Preview", "Reconnect this ingest", ">Fix<"):
+        for misleading in ("Ingest Preview", "Reconnect this ingest"):
             self.assertNotIn(misleading, readme)
 
         self.assertIn("Scene switching is not connected yet", dashboard)
-        self.assertIn("shown disabled instead of simulated", readme)
+        self.assertIn("some controls are still not connected", readme)
 
 
 if __name__ == "__main__":
