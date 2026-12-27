@@ -685,7 +685,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--registry-path", default=None, help="Path to local server registry JSON file")
     parser.add_argument("--alert-path", default=None, help="Path to local alert store JSON file")
-    parser.add_argument("--analytics-path", default=str(Path.home() / ".streamkit" / "analytics.db"), help="Path to local session analytics SQLite database")
+    parser.add_argument("--analytics-path", default=None, help="Path to local session analytics SQLite database (default: ~/.streamkit/analytics.db)")
     parser.add_argument("--setup-path", default=None, help="Path to local setup config JSON file")
     parser.add_argument("--state-path", default=None, help="Path to local dashboard state JSON file")
     parser.add_argument("--tls-cert", default=None, help="TLS certificate PEM file for HTTPS")
@@ -725,7 +725,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             args.port,
             registry_path=args.registry_path,
             alert_path=args.alert_path,
-        analytics_path=args.analytics_path,
+        analytics_path=args.analytics_path or _default_analytics_path(),
             setup_path=args.setup_path,
             state_path=args.state_path,
             auto_monitor=True,
