@@ -679,6 +679,13 @@ def create_server(
     return server
 
 
+def _default_analytics_path():
+    try:
+        return Path.home() / ".streamkit" / "analytics.db"
+    except RuntimeError:
+        return None
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(prog="streamkit dashboard", description="Serve the local streamkit dashboard")
     parser.add_argument("--host", default="127.0.0.1")
